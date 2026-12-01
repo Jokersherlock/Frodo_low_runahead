@@ -1,0 +1,727 @@
+{
+  "status": "PASS",
+  "scope": "Source layout and macro-order audit, not RTL functional verification",
+  "generated_local": "2026-10-20T17:31:14+08:00",
+  "summary": {
+    "capacity_bytes": 57344,
+    "target_data_ramb36": 14,
+    "B_relocations": 0,
+    "operand_prefetch_registers": 0,
+    "arithmetic_row_accumulator_bits": 128
+  },
+  "regions": {
+    "B": {
+      "bank": 0,
+      "word": 0,
+      "words": 2688
+    },
+    "S": {
+      "bank": 0,
+      "word": 2688,
+      "words": 1344
+    },
+    "descriptors": {
+      "bank": 0,
+      "word": 4032,
+      "words": 16
+    },
+    "M": {
+      "bank": 0,
+      "word": 4048,
+      "words": 16
+    },
+    "encoded_mu": {
+      "bank": 0,
+      "word": 4064,
+      "words": 16
+    },
+    "seedA": {
+      "bank": 0,
+      "word": 4080,
+      "words": 2
+    },
+    "seedSE": {
+      "bank": 0,
+      "word": 4082,
+      "words": 8
+    },
+    "z": {
+      "bank": 0,
+      "word": 4090,
+      "words": 2
+    },
+    "E_Bprime": {
+      "bank": 1,
+      "word": 0,
+      "words": 2688
+    },
+    "C_received": {
+      "bank": 1,
+      "word": 2688,
+      "words": 16
+    },
+    "V": {
+      "bank": 1,
+      "word": 2704,
+      "words": 16
+    },
+    "mu": {
+      "bank": 1,
+      "word": 2720,
+      "words": 4
+    },
+    "salt": {
+      "bank": 1,
+      "word": 2724,
+      "words": 8
+    },
+    "pkh": {
+      "bank": 1,
+      "word": 2732,
+      "words": 4
+    },
+    "k": {
+      "bank": 1,
+      "word": 2736,
+      "words": 4
+    },
+    "fallback": {
+      "bank": 1,
+      "word": 2740,
+      "words": 4
+    },
+    "ss_received": {
+      "bank": 1,
+      "word": 2744,
+      "words": 4
+    },
+    "ss_reject": {
+      "bank": 1,
+      "word": 2748,
+      "words": 4
+    },
+    "ss_regenerated": {
+      "bank": 1,
+      "word": 2752,
+      "words": 4
+    },
+    "ss_output": {
+      "bank": 1,
+      "word": 2756,
+      "words": 4
+    },
+    "microentries": {
+      "bank": 1,
+      "word": 3056,
+      "words": 16
+    }
+  },
+  "ports": {
+    "AS+E": {
+      "seedA": [
+        1,
+        1
+      ],
+      "S": [
+        0,
+        1
+      ],
+      "accumulator": [
+        0,
+        0
+      ]
+    },
+    "S'A+E'": {
+      "seedA": [
+        0,
+        0
+      ],
+      "S": [
+        0,
+        1
+      ],
+      "accumulator_read": [
+        1,
+        1
+      ],
+      "accumulator": [
+        1,
+        0
+      ]
+    },
+    "S'B+E''": {
+      "B": [
+        0,
+        0
+      ],
+      "S": [
+        0,
+        1
+      ],
+      "accumulator": [
+        1,
+        0
+      ]
+    },
+    "C-B'S": {
+      "Bprime": [
+        1,
+        1
+      ],
+      "S": [
+        0,
+        1
+      ],
+      "accumulator": [
+        0,
+        0
+      ]
+    }
+  },
+  "descriptors": {
+    "0": [
+      "ss_regenerated",
+      1
+    ],
+    "1": [
+      "B",
+      0
+    ],
+    "2": [
+      "S",
+      1
+    ],
+    "3": [
+      "E_Bprime",
+      0
+    ],
+    "4": [
+      "V",
+      0
+    ],
+    "5": [
+      "E_Bprime",
+      1
+    ],
+    "6": [
+      "M",
+      0
+    ],
+    "7": [
+      "M",
+      1
+    ],
+    "8": [
+      "mu",
+      0
+    ],
+    "9": [
+      "mu",
+      1
+    ],
+    "10": [
+      "encoded_mu",
+      0
+    ],
+    "11": [
+      "encoded_mu",
+      1
+    ],
+    "12": [
+      "C_received",
+      1
+    ],
+    "13": [
+      "seedA",
+      0
+    ],
+    "14": [
+      "ss_received",
+      0
+    ],
+    "15": [
+      "ss_reject",
+      1
+    ]
+  },
+  "programs": [
+    {
+      "n": 640,
+      "algorithm": "keygen",
+      "instruction_count": 21,
+      "checkpoints": [
+        {
+          "pc": 13,
+          "name": "AMATMUL",
+          "fields": {
+            "src0": 0,
+            "src1": 2,
+            "dst": 1
+          }
+        },
+        {
+          "pc": 14,
+          "name": "MOV",
+          "fields": {
+            "src0": 0,
+            "dst": 13,
+            "length": 2
+          }
+        }
+      ]
+    },
+    {
+      "n": 640,
+      "algorithm": "encap",
+      "instruction_count": 40,
+      "checkpoints": [
+        {
+          "pc": 26,
+          "name": "MATMUL",
+          "fields": {
+            "src0": 1,
+            "src1": 2,
+            "dst": 4,
+            "mode": 1
+          }
+        },
+        {
+          "pc": 27,
+          "name": "ENCDEC",
+          "fields": {
+            "src0": 9,
+            "dst": 10
+          }
+        },
+        {
+          "pc": 28,
+          "name": "MATADD",
+          "fields": {
+            "src0": 11,
+            "dst": 4
+          }
+        },
+        {
+          "pc": 29,
+          "name": "AMATMUL",
+          "fields": {
+            "src0": 13,
+            "src1": 2,
+            "dst": 3,
+            "mode": 1
+          }
+        }
+      ]
+    },
+    {
+      "n": 640,
+      "algorithm": "decap",
+      "instruction_count": 60,
+      "checkpoints": [
+        {
+          "pc": 1,
+          "name": "MOV",
+          "fields": {
+            "src0": 12,
+            "dst": 6,
+            "length": 16
+          }
+        },
+        {
+          "pc": 2,
+          "name": "MATMUL",
+          "fields": {
+            "src0": 5,
+            "src1": 2,
+            "dst": 6,
+            "signal": 1
+          }
+        },
+        {
+          "pc": 3,
+          "name": "ENCDEC",
+          "fields": {
+            "src0": 7,
+            "dst": 8,
+            "mode": 1
+          }
+        },
+        {
+          "pc": 44,
+          "name": "MATMUL",
+          "fields": {
+            "src0": 1,
+            "src1": 2,
+            "dst": 4,
+            "mode": 1
+          }
+        },
+        {
+          "pc": 45,
+          "name": "ENCDEC",
+          "fields": {
+            "src0": 9,
+            "dst": 10
+          }
+        },
+        {
+          "pc": 46,
+          "name": "MATADD",
+          "fields": {
+            "src0": 11,
+            "dst": 4
+          }
+        },
+        {
+          "pc": 47,
+          "name": "AMATMUL",
+          "fields": {
+            "src0": 13,
+            "src1": 2,
+            "dst": 3,
+            "mode": 1
+          }
+        },
+        {
+          "pc": 59,
+          "name": "CHECK",
+          "fields": {
+            "src0": 14,
+            "src1": 0
+          }
+        },
+        {
+          "pc": 60,
+          "name": "SELECT",
+          "fields": {
+            "src0": 14,
+            "src1": 15,
+            "dst": 6
+          }
+        }
+      ]
+    },
+    {
+      "n": 976,
+      "algorithm": "keygen",
+      "instruction_count": 21,
+      "checkpoints": [
+        {
+          "pc": 13,
+          "name": "AMATMUL",
+          "fields": {
+            "src0": 0,
+            "src1": 2,
+            "dst": 1
+          }
+        },
+        {
+          "pc": 14,
+          "name": "MOV",
+          "fields": {
+            "src0": 0,
+            "dst": 13,
+            "length": 2
+          }
+        }
+      ]
+    },
+    {
+      "n": 976,
+      "algorithm": "encap",
+      "instruction_count": 42,
+      "checkpoints": [
+        {
+          "pc": 26,
+          "name": "MATMUL",
+          "fields": {
+            "src0": 1,
+            "src1": 2,
+            "dst": 4,
+            "mode": 1
+          }
+        },
+        {
+          "pc": 27,
+          "name": "ENCDEC",
+          "fields": {
+            "src0": 9,
+            "dst": 10
+          }
+        },
+        {
+          "pc": 28,
+          "name": "MATADD",
+          "fields": {
+            "src0": 11,
+            "dst": 4
+          }
+        },
+        {
+          "pc": 29,
+          "name": "AMATMUL",
+          "fields": {
+            "src0": 13,
+            "src1": 2,
+            "dst": 3,
+            "mode": 1
+          }
+        }
+      ]
+    },
+    {
+      "n": 976,
+      "algorithm": "decap",
+      "instruction_count": 66,
+      "checkpoints": [
+        {
+          "pc": 1,
+          "name": "MOV",
+          "fields": {
+            "src0": 12,
+            "dst": 6,
+            "length": 16
+          }
+        },
+        {
+          "pc": 2,
+          "name": "MATMUL",
+          "fields": {
+            "src0": 5,
+            "src1": 2,
+            "dst": 6,
+            "signal": 1
+          }
+        },
+        {
+          "pc": 3,
+          "name": "ENCDEC",
+          "fields": {
+            "src0": 7,
+            "dst": 8,
+            "mode": 1
+          }
+        },
+        {
+          "pc": 48,
+          "name": "MATMUL",
+          "fields": {
+            "src0": 1,
+            "src1": 2,
+            "dst": 4,
+            "mode": 1
+          }
+        },
+        {
+          "pc": 49,
+          "name": "ENCDEC",
+          "fields": {
+            "src0": 9,
+            "dst": 10
+          }
+        },
+        {
+          "pc": 50,
+          "name": "MATADD",
+          "fields": {
+            "src0": 11,
+            "dst": 4
+          }
+        },
+        {
+          "pc": 51,
+          "name": "AMATMUL",
+          "fields": {
+            "src0": 13,
+            "src1": 2,
+            "dst": 3,
+            "mode": 1
+          }
+        },
+        {
+          "pc": 65,
+          "name": "CHECK",
+          "fields": {
+            "src0": 14,
+            "src1": 0
+          }
+        },
+        {
+          "pc": 66,
+          "name": "SELECT",
+          "fields": {
+            "src0": 14,
+            "src1": 15,
+            "dst": 6
+          }
+        }
+      ]
+    },
+    {
+      "n": 1344,
+      "algorithm": "keygen",
+      "instruction_count": 21,
+      "checkpoints": [
+        {
+          "pc": 13,
+          "name": "AMATMUL",
+          "fields": {
+            "src0": 0,
+            "src1": 2,
+            "dst": 1
+          }
+        },
+        {
+          "pc": 14,
+          "name": "MOV",
+          "fields": {
+            "src0": 0,
+            "dst": 13,
+            "length": 2
+          }
+        }
+      ]
+    },
+    {
+      "n": 1344,
+      "algorithm": "encap",
+      "instruction_count": 40,
+      "checkpoints": [
+        {
+          "pc": 26,
+          "name": "MATMUL",
+          "fields": {
+            "src0": 1,
+            "src1": 2,
+            "dst": 4,
+            "mode": 1
+          }
+        },
+        {
+          "pc": 27,
+          "name": "ENCDEC",
+          "fields": {
+            "src0": 9,
+            "dst": 10
+          }
+        },
+        {
+          "pc": 28,
+          "name": "MATADD",
+          "fields": {
+            "src0": 11,
+            "dst": 4
+          }
+        },
+        {
+          "pc": 29,
+          "name": "AMATMUL",
+          "fields": {
+            "src0": 13,
+            "src1": 2,
+            "dst": 3,
+            "mode": 1
+          }
+        }
+      ]
+    },
+    {
+      "n": 1344,
+      "algorithm": "decap",
+      "instruction_count": 60,
+      "checkpoints": [
+        {
+          "pc": 1,
+          "name": "MOV",
+          "fields": {
+            "src0": 12,
+            "dst": 6,
+            "length": 16
+          }
+        },
+        {
+          "pc": 2,
+          "name": "MATMUL",
+          "fields": {
+            "src0": 5,
+            "src1": 2,
+            "dst": 6,
+            "signal": 1
+          }
+        },
+        {
+          "pc": 3,
+          "name": "ENCDEC",
+          "fields": {
+            "src0": 7,
+            "dst": 8,
+            "mode": 1
+          }
+        },
+        {
+          "pc": 44,
+          "name": "MATMUL",
+          "fields": {
+            "src0": 1,
+            "src1": 2,
+            "dst": 4,
+            "mode": 1
+          }
+        },
+        {
+          "pc": 45,
+          "name": "ENCDEC",
+          "fields": {
+            "src0": 9,
+            "dst": 10
+          }
+        },
+        {
+          "pc": 46,
+          "name": "MATADD",
+          "fields": {
+            "src0": 11,
+            "dst": 4
+          }
+        },
+        {
+          "pc": 47,
+          "name": "AMATMUL",
+          "fields": {
+            "src0": 13,
+            "src1": 2,
+            "dst": 3,
+            "mode": 1
+          }
+        },
+        {
+          "pc": 59,
+          "name": "CHECK",
+          "fields": {
+            "src0": 14,
+            "src1": 0
+          }
+        },
+        {
+          "pc": 60,
+          "name": "SELECT",
+          "fields": {
+            "src0": 14,
+            "src1": 15,
+            "dst": 6
+          }
+        }
+      ]
+    }
+  ],
+  "source_sha256": {
+    "src/py/uinstv3/memory_layout.py": "726888578f9bf4a50b515c0f5fa4d99ca224f1361afb9776192085f4572d9bad",
+    "src/py/uinstv3/kem_programs.py": "42ee92ca4a93f3e8ba0839f849fbba04b086ab68df9f51b710d4b20ea786b079",
+    "src/py/uinstv3/phase_vectors.py": "150118bad7dc2e3a56910a7df6a028aaa5acf304cba243621f6fa2d2b5f29fbd",
+    "src/py/uinstv3/hash_program.py": "2bcb1b7391dab9efea436458545bf6e682a236749b76b7f1945d9c08a3d8a2e2",
+    "src/rtl/v3/Frodo.v": "344f832dfd017646cc59790de5626ed1675cd3903be31140911f14adb4136e9f",
+    "src/rtl/v3/Memory.v": "ec05e5485ff887d81131f665d2fd85f0a2b6adb3c9d8728ba388414469345b50",
+    "src/rtl/v3/defines.vh": "78684080233b4e761c4c6afd58bc1eedf7b0f523abce8ace28481470122c008e",
+    "src/rtl/v3/Control/Control.v": "1f2ce1013db9a94fe7ba00e413df073c82b477d2c8f259093fabcb4e41edcbe7"
+  }
+}

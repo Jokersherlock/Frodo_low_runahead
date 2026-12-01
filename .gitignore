@@ -27,4 +27,8 @@ prj/
 
 # 系统文件
 .DS_Store
-Thumbs.db 
+Thumbs.db
+
+/build/
+__pycache__/
+*.pyc
